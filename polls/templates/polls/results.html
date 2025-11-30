@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Результаты: {{ question.question_text }}</h1>
+
+<ul class="list-group mb-3">
+    {% for choice in question.choice_set.all %}
+    <li class="list-group-item">
+        <div class="d-flex justify-content-between align-items-center">
+            {{ choice.choice_text }}
+            <span class="badge bg-primary rounded-pill">{{ choice.votes }} голосов</span>
+        </div>
+        <div class="progress mt-2" style="height: 20px;">
+            <div class="progress-bar" role="progressbar" 
+                 style="width: {{ choice.get_percentage|stringformat:'f' }}%;" 
+                 aria-valuenow="{{ choice.get_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                 {{ choice.get_percentage }}%
+            </div>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'polls:index' %}" class="btn btn-secondary">Назад к опросам</a>
+{% endblock %}
